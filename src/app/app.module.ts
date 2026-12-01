@@ -4,8 +4,6 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 
-import { HTTP_INTERCEPTORS } from '@angular/common/http';
-import { AuthInterceptor } from './interceptors/auth.interceptor';
 import { AdsenseModule } from 'ng2-adsense';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import {MatProgressBarModule} from '@angular/material/progress-bar';
@@ -52,22 +50,6 @@ import { provideAnimations } from '@angular/platform-browser/animations';
 import { LottieModule } from 'ngx-lottie';
 import player from 'lottie-web';
 import { StarryBackgroundComponent } from './starry-background/starry-background.component';
-import { MyflixerComponent } from './myflixer/myflixer.component';
-import { SafePipe } from './myflixer/safe.pipe';
-import { MyflixerLoginComponent } from './myflixer/auth/login/login.component';
-import { MyflixerSignupComponent } from './myflixer/auth/signup/signup.component';
-import { MyflixerProfileComponent } from './myflixer/profile/profile.component';
-import { MyflixerWhoComponent } from './myflixer/who/who.component';
-import { MyflixerManageProfilesComponent } from './myflixer/manage-profiles/manage-profiles.component';
-import { VideoPlayerComponent } from './myflixer/player/video-player.component';
-import { MyflixerPlayerLabComponent } from './myflixer/player/player-lab.component';
-import { MyflixerWatchComponent } from './myflixer/watch/watch.component';
-import { MyflixerLiveChannelComponent } from './myflixer/live/live-channel.component';
-import { LiveGuideComponent } from './myflixer/live/live-guide.component';
-import { MyflixerLiveGuidePageComponent } from './myflixer/live/live-guide-page.component';
-import { StudioChannelsComponent } from './myflixer/studio/studio-channels.component';
-import { StudioDashboardComponent } from './myflixer/studio/studio-dashboard.component';
-import { StudioRequestsComponent } from './myflixer/studio/studio-requests.component';
 // import { ButtonModule } from 'primeng/button';
 export function playerFactory() {
   return player;
@@ -100,21 +82,6 @@ export function playerFactory() {
     HogsmeadeComponent,
     DarcyComponent,
     StarryBackgroundComponent,
-    MyflixerComponent,
-    MyflixerLoginComponent,
-    MyflixerSignupComponent,
-    MyflixerProfileComponent,
-    MyflixerWhoComponent,
-    MyflixerManageProfilesComponent,
-    VideoPlayerComponent,
-    MyflixerPlayerLabComponent,
-    MyflixerWatchComponent,
-    MyflixerLiveChannelComponent,
-    LiveGuideComponent,
-    StudioChannelsComponent,
-    StudioDashboardComponent,
-    StudioRequestsComponent,
-    MyflixerLiveGuidePageComponent
 
     // TvNetworkComponent
   ],
@@ -146,17 +113,10 @@ export function playerFactory() {
     // CarouselModule,
     // ButtonModule,
     MatToolbarModule,
-    SafePipe,
     LottieModule.forRoot({ player: playerFactory }),
     
   ],
-  providers: [
-    {
-      provide: HTTP_INTERCEPTORS,
-      useClass: AuthInterceptor,
-      multi: true
-    }
-  ],
+  providers: [],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
