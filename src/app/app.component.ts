@@ -26,12 +26,9 @@ export class AppComponent {
     this.router.events
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe((event: any) => {
-        const hiddenNavRoutes = [
-          '/tv-network/user/home',
-          '/soap2day',
-          '/myflixer',
-        ];
-        this.showNavbar = !hiddenNavRoutes.includes(event.urlAfterRedirects);
+        const hiddenNavRoutes = ['/soap2day'];
+        const path: string = event.urlAfterRedirects.split('?')[0];
+        this.showNavbar = !hiddenNavRoutes.includes(path);
       });
   }
 

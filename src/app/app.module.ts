@@ -4,8 +4,6 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 
-import { HTTP_INTERCEPTORS } from '@angular/common/http';
-import { AuthInterceptor } from './interceptors/auth.interceptor';
 import { AdsenseModule } from 'ng2-adsense';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import {MatProgressBarModule} from '@angular/material/progress-bar';
@@ -20,7 +18,6 @@ import { TwitterComponent } from './twitter/twitter.component';
 import { FirebaseComponent } from './firebase/firebase.component';
 import { FirebaseUiComponent } from './firebase-ui/firebase-ui.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { MessagesComponent } from './messages/messages.component';
 import {MatButtonModule} from '@angular/material/button';
 import {MatToolbarModule} from '@angular/material/toolbar';
 import {StepperOrientation, MatStepperModule} from '@angular/material/stepper';
@@ -39,8 +36,6 @@ import { HogsmeadeComponent } from './hogsmeade/hogsmeade.component';
 import { MatSelectModule } from '@angular/material/select';
 import { DarcyComponent } from './darcy/darcy.component';
 import { Soap2dayComponent } from './soap2day/soap2day.component';
-import { TvNetworkModule } from './tv-network/tv-network.module';
-// import { TvNetworkComponent } from './tv-network 1/tv-network.component';
 // import { CarouselModule } from 'primeng';
 // import { ButtonModule } from 'primeng/button';
 
@@ -55,8 +50,6 @@ import { provideAnimations } from '@angular/platform-browser/animations';
 import { LottieModule } from 'ngx-lottie';
 import player from 'lottie-web';
 import { StarryBackgroundComponent } from './starry-background/starry-background.component';
-import { MyflixerComponent } from './myflixer/myflixer.component';
-import { SafePipe } from './myflixer/safe.pipe';
 // import { ButtonModule } from 'primeng/button';
 export function playerFactory() {
   return player;
@@ -80,7 +73,6 @@ export function playerFactory() {
     TwitterComponent,
     FirebaseComponent,
     FirebaseUiComponent,
-    MessagesComponent,
     ExploreComponent,
     BottomsheetComponent,
     NasaComponent,
@@ -90,8 +82,7 @@ export function playerFactory() {
     HogsmeadeComponent,
     DarcyComponent,
     StarryBackgroundComponent,
-    MyflixerComponent
-    
+
     // TvNetworkComponent
   ],
   imports: [
@@ -122,17 +113,10 @@ export function playerFactory() {
     // CarouselModule,
     // ButtonModule,
     MatToolbarModule,
-    SafePipe,
     LottieModule.forRoot({ player: playerFactory }),
     
   ],
-  providers: [
-    {
-      provide: HTTP_INTERCEPTORS,
-      useClass: AuthInterceptor,
-      multi: true
-    }
-  ],
+  providers: [],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
